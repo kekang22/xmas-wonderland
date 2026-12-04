@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070d1c" />
+    <title>圣诞奇境</title>
+    <script>
+      // 部署在子目录且链接少了结尾的 / 时，相对路径会解析错：补上再加载
+      (function () {
+        var p = location.pathname.replace(/^\/+/, '/'); // 防止 // 开头被当成外站地址
+        if (p.length > 1 && p.slice(-1) !== '/' && !/\.html?$/i.test(p)) {
+          location.replace(p + '/' + location.search + location.hash);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-DGNPFeHR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CDIlfVBL.css">
+  </head>
+  <body>
+    <div id="stage"></div>
+
+    <!-- 左上：标题 -->
+    <header class="brand glass">
+      <div class="brand-sub" id="brandSub">MERRY CHRISTMAS</div>
+      <h1 class="brand-title" id="brandTitle">圣诞奇境</h1>
+      <div class="brand-to" id="brandTo"></div>
+    </header>
+
+    <!-- 顶部中间：每一幕的字幕卡 -->
+    <section class="caption glass" id="caption" aria-live="polite">
+      <div class="caption-title" id="captionTitle"></div>
+      <div class="caption-text" id="captionText"></div>
+    </section>
+
+    <!-- 右上：工具按钮 -->
+    <div class="tools">
+      <button class="tool glass" id="btnMusic" title="背景音乐" aria-label="背景音乐">♪</button>
+      <button class="tool glass" id="btnPhotos" title="换照片" aria-label="换照片">▣</button>
+      <button class="tool glass" id="btnFull" title="全屏" aria-label="全屏">⛶</button>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden />
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="dock glass" id="dock">
+      <button data-act="0">圣诞树</button>
+      <button data-act="1">小镇巡游</button>
+      <button data-act="2">爱心墙</button>
+      <button data-view="ferris">摩天轮</button>
+      <button data-view="carousel">木马</button>
+      <button data-act="3">星空许愿</button>
+      <span class="dock-sep"></span>
+      <button data-action="shake" class="accent">摇一摇</button>
+      <button data-act="4" class="accent">盛典大秀</button>
+      <button data-action="gesture" class="accent hot">魔法手势</button>
+    </nav>
+
+    <!-- 右下：手势摄像头小窗 -->
+    <aside class="cam glass" id="camPanel" hidden>
+      <div class="cam-head">
+        <span>魔法手势</span>
+        <button id="camClose" aria-label="关闭摄像头">×</button>
+      </div>
+      <div class="cam-view">
+        <video id="camVideo" playsinline muted></video>
+        <canvas id="camCanvas"></canvas>
+        <div class="cam-state" id="camState">正在准备摄像头…</div>
+      </div>
+      <div class="cam-tips">✋ 张开散开 &nbsp; ✊ 握拳聚拢 &nbsp; 👋 左右移动转视角</div>
+    </aside>
+
+    <!-- 结尾祝福 -->
+    <div class="finale" id="finale" hidden>
+      <div class="finale-to" id="finaleTo"></div>
+      <div class="finale-title" id="finaleTitle"></div>
+      <div class="finale-msg" id="finaleMsg"></div>
+      <div class="finale-from" id="finaleFrom"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- 开场：拆礼物 -->
+    <div class="intro" id="intro">
+      <div class="intro-inner">
+        <div class="intro-for" id="introFor"></div>
+        <button class="gift" id="btnOpen" aria-label="拆开礼物" disabled>
+          <span class="gift-lid"></span>
+          <span class="gift-box"></span>
+          <span class="gift-ribbon"></span>
+        </button>
+        <div class="intro-hint" id="introHint">正在布置圣诞小镇…</div>
+      </div>
+    </div>
+
+  </body>
+</html>

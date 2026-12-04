@@ -1,0 +1,18 @@
+{
+  "to": "亲爱的你",
+  "from": "",
+  "title": "圣诞奇境",
+  "subtitle": "MERRY CHRISTMAS",
+  "photos": ["photos/1.jpg", "photos/2.jpg", "photos/3.jpg", "photos/4.jpg", "photos/5.jpg"],
+  "acts": [
+    { "title": "第一幕 · 极光下的圣诞树", "text": "极光亮起的那一刻，这棵树为你点亮" },
+    { "title": "第二幕 · 小镇巡游", "text": "小火车穿过雪夜，木马和摩天轮轻轻转着" },
+    { "title": "第三幕 · 照片爱心墙", "text": "一起走过的瞬间，在这里拼成一颗心" },
+    { "title": "第四幕 · 星空许愿", "text": "看到流星的话，记得许一个愿" },
+    { "title": "第五幕 · 盛典大秀", "text": "这一刻的烟花，都送给你" }
+  ],
+  "finale": {
+    "title": "圣诞快乐",
+    "message": "愿这个冬天待你温柔，\n往后的日子，常有光，常有伴。"
+  }
+}
